@@ -1,573 +1,443 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FPG2 | Festival Patagónico de Gimnasia</title>
-    <meta
-      name="description"
-      content="Segunda edición del Festival Patagónico de Gimnasia, un encuentro de movimiento, aprendizaje y comunidad en Cipolletti."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --navy: #10233f;
-        --blue: #1f5db3;
-        --sky: #4fb5e8;
-        --yellow: #ffd24d;
-        --orange: #ff8a3d;
-        --pink: #ff5f7d;
-        --cream: #fdf7ef;
-        --text: #20324a;
-        --muted: #5e6c80;
-        --shadow: 0 18px 45px rgba(16, 35, 63, 0.16);
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2do Festival Patagónico de Gimnasia</title>
+<meta name="description" content="2do Festival Patagónico de Gimnasia · 17 de octubre de 2026 · Polideportivo Municipal de Cipolletti. Organiza el Club CIF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#5bbccb;
+    --blue:#3f7fd1;
+    --blue-deep:#1f6fbf;
+    --magenta:#c93591;
+    --pink:#e39cd4;
+    --pink-light:#e9a6dd;
+    --yellow:#f2d15c;
+    --coral:#e0564a;
+    --green:#2f6b46;
+    --ink:#141414;
+    --paper:#ffffff;
+    --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  strong{font-weight:700}
 
-      * {
-        box-sizing: border-box;
-      }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  h1,h2,h3{line-height:1.05;letter-spacing:-.01em}
 
-      html {
-        scroll-behavior: smooth;
-      }
+  /* ---- Top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #eee;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 24px;
+  }
+  .topbar .brand{font-weight:800;font-size:15px;letter-spacing:-.02em}
+  .topbar .brand span{color:var(--magenta)}
+  .cta-btn{
+    display:inline-block;background:var(--magenta);color:#fff;
+    font-weight:700;font-size:14px;text-decoration:none;
+    padding:11px 22px;border-radius:999px;transition:transform .15s, background .2s;
+  }
+  .cta-btn:hover{background:#a82877;transform:translateY(-2px)}
 
-      body {
-        margin: 0;
-        font-family: "Nunito", sans-serif;
-        color: var(--text);
-        background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
-      }
+  /* ---- Hero ---- */
+  .hero{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+    padding:56px 0 72px;
+  }
+  .hero .logo-block img{max-width:520px;width:100%;margin:0 auto}
+  .hero-photo{
+    border-radius:18px;overflow:hidden;
+    background:linear-gradient(135deg,#111 0%,#2a2140 60%,#5a1f4a 100%);
+    aspect-ratio:16/11;position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.18);
+  }
+  .hero-photo .stars{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:30px}
+  .hero-photo .stars span{font-size:clamp(28px,5vw,54px);filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+  .hero-meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#f4f4f4;border-radius:999px;padding:9px 16px;
+    font-size:14px;font-weight:600;
+  }
+  .chip b{color:var(--magenta)}
 
-      a {
-        text-decoration: none;
-      }
+  /* ---- Marquee ---- */
+  .marquee{background:var(--ink);color:#fff;overflow:hidden;padding:14px 0}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 22s linear infinite;font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
+  .marquee-track span{opacity:.85}
+  .marquee-track .dot{color:var(--yellow)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-      img {
-        width: 100%;
-        display: block;
-      }
+  /* ---- Section header band ---- */
+  .band{
+    display:inline-block;color:#fff;font-weight:800;
+    font-size:clamp(22px,3.4vw,34px);
+    padding:10px 22px;border-radius:6px;margin-bottom:26px;
+    transform:rotate(-.6deg);
+  }
+  .band.magenta{background:var(--magenta)}
+  .band.yellow{background:var(--yellow);color:var(--ink)}
+  .band.coral{background:var(--coral)}
+  .band.blue{background:var(--blue)}
 
-      .container {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-      }
+  .kicker{font-weight:800;color:var(--magenta);font-size:clamp(20px,3vw,28px);margin-bottom:14px}
+  .kicker.coral{color:var(--coral)}
+  .kicker.pink{color:var(--pink)}
 
-      .hero {
-        padding: 24px 0 72px;
-        background:
-          radial-gradient(circle at top left, rgba(79, 181, 232, 0.16), transparent 28%),
-          linear-gradient(135deg, #fef4e6 0%, #ffffff 40%, #f9fcff 100%);
-      }
+  .lead{font-size:clamp(16px,1.6vw,18px);color:#333;max-width:62ch}
+  .lead p{margin-bottom:16px}
+  .lead p:last-child{margin-bottom:0}
 
-      .topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 0 24px;
-      }
+  /* ---- Two column feature ---- */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .art-box{border-radius:18px;aspect-ratio:4/3;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.14)}
+  .art-box.a{background:radial-gradient(circle at 30% 30%,#3a2f55,#120f22)}
+  .art-box .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(44px,8vw,86px)}
+  .fpg-tag{position:absolute;left:16px;bottom:14px;font-weight:800;color:var(--yellow);font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 
-      .brand {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 800;
-        font-size: 1rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--navy);
-      }
+  /* ---- Stats ---- */
+  .stats-sec{background:linear-gradient(180deg,#fff, #fbf3f8)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:12px}
+  .stat{
+    background:#fff;border:2px solid #f0e2ec;border-radius:16px;padding:26px 22px;text-align:center;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .stat:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(201,53,145,.14)}
+  .stat .num{font-size:clamp(30px,4.4vw,44px);font-weight:800;color:var(--coral);line-height:1}
+  .stat .lab{margin-top:8px;font-size:14px;font-weight:600;color:#555}
 
-      .topbar nav a {
-        margin-left: 18px;
-        color: var(--muted);
-        font-weight: 700;
-      }
+  /* ---- Timeline / dónde aparece ---- */
+  .visibility{background:var(--teal)}
+  .vis-head{text-align:center;color:var(--ink);font-weight:800;font-size:clamp(30px,5vw,52px);margin-bottom:44px;line-height:1.05}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .vcard{
+    background:#fff;border-radius:22px;padding:28px 24px;position:relative;
+    box-shadow:0 16px 40px rgba(0,0,0,.14);
+  }
+  .vcard .badge{
+    position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+    width:52px;height:52px;border-radius:50%;background:var(--pink);
+    color:var(--yellow);font-weight:800;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.2);
+  }
+  .vcard h3{text-align:center;font-size:20px;margin:14px 0 16px}
+  .vcard ul{list-style:none;font-size:14.5px;color:#333}
+  .vcard li{position:relative;padding-left:20px;margin-bottom:9px}
+  .vcard li::before{content:"•";position:absolute;left:4px;color:var(--magenta);font-weight:800}
 
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 36px;
-        align-items: center;
-        padding: 24px 0 0;
-      }
+  /* ---- Aporte ---- */
+  .aporte{background:var(--blue);color:#fff}
+  .aporte .price-hero{text-align:center}
+  .aporte h2{font-size:clamp(34px,6vw,64px);font-weight:800;margin-bottom:18px}
+  .price-pill{
+    display:inline-block;background:var(--pink);color:#fff;
+    font-weight:800;font-size:clamp(30px,5vw,52px);
+    padding:6px 34px;border-radius:999px;
+  }
+  .aporte .sub{max-width:52ch;margin:20px auto 0;font-size:18px;opacity:.95}
 
-      .eyebrow {
-        display: inline-block;
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: rgba(31, 93, 179, 0.12);
-        color: var(--blue);
-        font-size: 0.9rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: 16px;
-      }
+  .payopts{background:var(--pink-light)}
+  .payopts h2{color:#fff;font-size:clamp(30px,5vw,48px);font-weight:800;margin-bottom:32px}
+  .paylist{max-width:640px;border-left:3px solid rgba(0,0,0,.55);padding-left:28px}
+  .paylist li{list-style:none;font-size:clamp(17px,2.2vw,22px);margin-bottom:22px;color:var(--ink)}
 
-      h1,
-      h2,
-      h3 {
-        font-family: "Montserrat", sans-serif;
-        margin: 0 0 12px;
-        color: var(--navy);
-      }
+  /* ---- Con este aporte ---- */
+  .closing{background:var(--blue);color:#fff;text-align:center}
+  .closing .star{
+    width:118px;height:118px;border-radius:50%;background:var(--pink);
+    display:flex;align-items:center;justify-content:center;margin:0 auto -30px;
+    font-size:60px;position:relative;z-index:2;
+  }
+  .closing .cbox{
+    background:#fff;color:var(--ink);border-radius:24px;
+    max-width:640px;margin:0 auto;padding:56px 34px 34px;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);
+  }
+  .closing .cbox h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:16px}
+  .closing .cbox p{font-size:18px;color:#333}
 
-      h1 {
-        font-size: clamp(2.2rem, 4vw, 3.7rem);
-        line-height: 1.05;
-      }
+  /* ---- Organiza ---- */
+  .organiza{background:#fff;padding:64px 0}
+  .cif{
+    background:var(--green);border-radius:14px;color:#fff;
+    max-width:760px;margin:0 auto;padding:36px 44px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .cif h3{font-size:clamp(24px,3.6vw,34px);font-weight:800}
+  .cif p{opacity:.85;margin-top:4px;font-weight:500}
+  .cif .seal{
+    flex:0 0 auto;width:88px;height:88px;border-radius:50%;
+    border:4px solid #fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:30px;letter-spacing:1px;
+  }
 
-      .hero p {
-        font-size: 1.05rem;
-        line-height: 1.7;
-        color: var(--muted);
-        margin: 0 0 24px;
-      }
+  /* ---- Final CTA ---- */
+  .final{background:var(--ink);color:#fff;text-align:center;padding:80px 0}
+  .final h2{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-bottom:14px}
+  .final p{opacity:.8;max-width:48ch;margin:0 auto 28px;font-size:17px}
+  .final .cta-btn{font-size:16px;padding:15px 34px}
+  .final .stripe{height:8px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--magenta),var(--coral),var(--yellow));margin-top:64px;border-radius:99px}
 
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
+  footer{background:var(--ink);color:#888;text-align:center;font-size:13px;padding:26px 0 40px}
 
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 13px 18px;
-        border-radius: 999px;
-        font-weight: 800;
-        transition: transform 180ms ease, box-shadow 180ms ease;
-      }
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
 
-      .btn:hover {
-        transform: translateY(-2px);
-      }
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;text-align:center}
+    .hero .logo-block img{max-width:360px}
+    .split{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .cards3{grid-template-columns:1fr;gap:44px}
+    .cif{flex-direction:column;text-align:center}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
 
-      .btn-primary {
-        color: white;
-        background: linear-gradient(135deg, var(--orange), var(--pink));
-        box-shadow: var(--shadow);
-      }
+<header class="topbar">
+  <div class="brand">2<span>do</span> FPG · Gimnasia</div>
+  <a class="cta-btn" href="#sumate">Quiero ser marca</a>
+</header>
 
-      .btn-secondary {
-        color: var(--navy);
-        background: white;
-        border: 1px solid rgba(16, 35, 63, 0.1);
-      }
-
-      .hero-card {
-        border-radius: 28px;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-        background: white;
-      }
-
-      .hero-card img {
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .info-bar {
-        margin-top: 36px;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .info-pill {
-        background: white;
-        border: 1px solid rgba(16, 35, 63, 0.08);
-        padding: 16px 18px;
-        border-radius: 18px;
-        box-shadow: 0 10px 24px rgba(16, 35, 63, 0.06);
-      }
-
-      .info-pill strong {
-        display: block;
-        font-size: 1.2rem;
-        color: var(--navy);
-        margin-bottom: 4px;
-      }
-
-      section {
-        padding: 72px 0;
-      }
-
-      .section-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 24px;
-      }
-
-      .section-title h2 {
-        font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-      }
-
-      .section-title p {
-        color: var(--muted);
-        margin: 0;
-      }
-
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-      }
-
-      .card {
-        background: white;
-        border-radius: 24px;
-        padding: 24px;
-        box-shadow: var(--shadow);
-      }
-
-      .card h3 {
-        font-size: 1.15rem;
-        margin-bottom: 8px;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.7;
-      }
-
-      .stats {
-        background: var(--navy);
-        color: white;
-        border-radius: 32px;
-        padding: 36px;
-      }
-
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .stat-box {
-        text-align: center;
-        padding: 16px;
-      }
-
-      .stat-box strong {
-        font-size: 1.8rem;
-        display: block;
-      }
-
-      .stat-box span {
-        font-size: 0.95rem;
-        color: rgba(255, 255, 255, 0.8);
-      }
-
-      .split {
-        display: grid;
-        grid-template-columns: 1fr 0.95fr;
-        gap: 24px;
-        align-items: center;
-      }
-
-      .highlight {
-        background: linear-gradient(135deg, rgba(31, 93, 179, 0.08), rgba(255, 210, 77, 0.2));
-        border-radius: 28px;
-        padding: 28px;
-      }
-
-      .highlight ul {
-        padding-left: 20px;
-        color: var(--muted);
-        line-height: 1.8;
-      }
-
-      .cta {
-        text-align: center;
-        padding: 72px 0 96px;
-      }
-
-      .cta-box {
-        background: linear-gradient(135deg, var(--blue), var(--sky));
-        color: white;
-        border-radius: 32px;
-        padding: 42px 28px;
-        box-shadow: var(--shadow);
-      }
-
-      .cta-box h2 {
-        color: white;
-        margin-bottom: 10px;
-      }
-
-      .cta-box p {
-        margin: 0 auto 20px;
-        max-width: 680px;
-        line-height: 1.7;
-        color: rgba(255, 255, 255, 0.92);
-      }
-
-      footer {
-        padding: 24px 0 44px;
-        color: var(--muted);
-        text-align: center;
-        font-size: 0.95rem;
-      }
-
-      @media (max-width: 900px) {
-        .hero-grid,
-        .split,
-        .grid-3,
-        .stats-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .info-bar {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .topbar {
-          flex-direction: column;
-          gap: 12px;
-          align-items: flex-start;
-        }
-
-        .topbar nav a {
-          margin-left: 0;
-          margin-right: 14px;
-        }
-
-        .hero {
-          padding-bottom: 48px;
-        }
-
-        section {
-          padding: 56px 0;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container">
-        <div class="topbar">
-          <div class="brand">FPG2</div>
-          <nav>
-            <a href="#que-es">Qué es</a>
-            <a href="#modalidad">Modalidad</a>
-            <a href="#participar">Participar</a>
-            <a href="#impacto">Impacto</a>
-          </nav>
-        </div>
-
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Festival Patagónico de Gimnasia 2026</span>
-            <h1>Una jornada para mover, compartir y crecer.</h1>
-            <p>
-              El FPG2 reúne a gimnastras, clubes, escuelas y familias en un espacio pensado para disfrutar,
-              aprender y encontrarse alrededor del movimiento. La segunda edición vuelve el 17 de octubre
-              en el Polideportivo Municipal de Cipolletti.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#participar">Quiero participar</a>
-              <a class="btn btn-secondary" href="#impacto">Ver el impacto</a>
-            </div>
-
-            <div class="info-bar">
-              <div class="info-pill">
-                <strong>17 oct</strong>
-                <span>Jornada especial en Cipolletti</span>
-              </div>
-              <div class="info-pill">
-                <strong>Sin competencia</strong>
-                <span>Enfoque en el disfrute y la comunidad</span>
-              </div>
-              <div class="info-pill">
-                <strong>Familias y público</strong>
-                <span>Un festival pensado para todos</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-card">
-            <img
-              src="https://festivaldegimnacia.my.canva.site/fpg2026/_assets/media/034736abf198cb38243b1169bf03489c.jpg"
-              alt="Gimnastas celebrando en el festival"
-            />
-          </div>
-        </div>
+<!-- HERO -->
+<div class="wrap">
+  <div class="hero">
+    <div class="logo-block reveal">
+      <img src="src/Logo FPG26Mesa de trabajo 6@2x.png" alt="2do Festival Patagónico de Gimnasia">
+    </div>
+    <div class="reveal">
+      <div class="hero-photo">
+        <div class="stars"><span>⭐</span><span>🤸</span><span>🎪</span><span>🌈</span></div>
       </div>
-    </header>
-
-    <main>
-      <section id="que-es">
-        <div class="container">
-          <div class="section-title">
-            <h2>¿Qué hace especial al FPG2?</h2>
-            <p>Una propuesta inclusiva, dinámica y llena de energía.</p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card">
-              <h3>Encuentro regional</h3>
-              <p>
-                Clubes, escuelas e instituciones de la región se reúnen para compartir experiencias y
-                fortalecer la cultura del movimiento.
-              </p>
-            </article>
-            <article class="card">
-              <h3>Experiencia en vivo</h3>
-              <p>
-                Circuitos, shows, música y propuestas de entretenimiento acompañan la jornada para que
-                cada momento sea memorable.
-              </p>
-            </article>
-            <article class="card">
-              <h3>Bienestar y comunidad</h3>
-              <p>
-                Más allá del rendimiento, el festival promueve hábitos saludables, disfrute y el valor de
-                acompañar a las familias en cada paso.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="modalidad">
-        <div class="container">
-          <div class="split">
-            <div class="highlight">
-              <span class="eyebrow">Modalidad</span>
-              <h2>Una jornada organizada en bloques, con movimiento y espectáculo.</h2>
-              <ul>
-                <li>Circuitos gimnásticos pensados por edades y niveles.</li>
-                <li>Shows en vivo y propuestas de entretenimiento para el público.</li>
-                <li>Espacios para que las familias acompañen y participen de la experiencia.</li>
-                <li>Transmisión en pantalla para que la energía del festival se amplifique.</li>
-              </ul>
-            </div>
-            <div class="card">
-              <img
-                src="https://festivaldegimnacia.my.canva.site/fpg2026/_assets/media/2cd5cab7932031a7f35a9306d03ee92a.png"
-                alt="Detalle de la propuesta del festival"
-                style="border-radius: 16px; margin-bottom: 16px;"
-              />
-              <h3>Un evento pensado para todos</h3>
-              <p>
-                La propuesta se diseña para que las niñas, niños y jóvenes puedan mostrar lo que vienen trabajando,
-                mientras las familias viven una jornada de encuentro y disfrute.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="container" id="participar">
-        <div class="section-title">
-          <h2>¿Quiénes pueden participar?</h2>
-          <p>La invitación va dirigida a toda la región.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <h3>Clubes y escuelas</h3>
-            <p>
-              Instituciones privadas, municipales y de gimnasia de distintas localidades pueden sumar su
-              participación al festival.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Gimnastas de distintas edades</h3>
-            <p>
-              La propuesta está abierta a diferentes niveles de formación, con actividades pensadas para
-              cada etapa.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Familias y comunidad</h3>
-            <p>
-              El festival también invita a docentes, entrenadores, referentes deportivos y a todas las
-              personas que acompañan el movimiento.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="impacto">
-        <div class="container">
-          <div class="stats">
-            <div class="section-title" style="margin-bottom: 24px;">
-              <h2 style="color: white;">Lo que dejó la primera edición</h2>
-              <p style="color: rgba(255,255,255,0.8);">Un festival que creció y conectó a mucha gente.</p>
-            </div>
-            <div class="stats-grid">
-              <div class="stat-box">
-                <strong>350+</strong>
-                <span>gimnastas</span>
-              </div>
-              <div class="stat-box">
-                <strong>7</strong>
-                <span>clubes y escuelas</span>
-              </div>
-              <div class="stat-box">
-                <strong>750</strong>
-                <span>espectadores presenciales</span>
-              </div>
-              <div class="stat-box">
-                <strong>1.000+</strong>
-                <span>personas en la jornada</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="container">
-        <div class="split">
-          <div class="card">
-            <span class="eyebrow">Organiza</span>
-            <h2>Club CIF</h2>
-            <p>
-              El Club CIF impulsa este encuentro como una forma de fortalecer el crecimiento en movimiento,
-              construir comunidad y abrir nuevos espacios para la gimnasia en la región.
-            </p>
-          </div>
-          <div class="highlight">
-            <h3>Este año vamos por la segunda edición</h3>
-            <p>
-              Después de la respuesta positiva de la primera edición, el FPG2 vuelve con la misma energía,
-              más alcance y una propuesta aún más abierta para compartir el movimiento.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta">
-        <div class="container">
-          <div class="cta-box">
-            <h2>Sumá tu institución a la próxima edición</h2>
-            <p>
-              El FPG2 es una invitación a vivir la gimnasia desde la alegría, el intercambio y el vínculo.
-              Si querés formar parte, esta es tu oportunidad.
-            </p>
-            <div class="hero-actions" style="justify-content: center;">
-              <a class="btn btn-secondary" href="#" style="color: var(--navy);">Quiero inscribirme</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <p>Festival Patagónico de Gimnasia 2026 · Club CIF · Cipolletti</p>
+      <div class="hero-meta">
+        <div class="chip">📅 <b>17 de octubre de 2026</b></div>
+        <div class="chip">📍 Polideportivo Municipal de Cipolletti</div>
+        <div class="chip">🏅 Organiza <b>Club CIF</b></div>
       </div>
-    </footer>
-  </body>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="dot">✦</span><span>Movimiento</span><span class="dot">✦</span><span>Disfrute</span><span class="dot">✦</span><span>Hábitos saludables</span><span class="dot">✦</span><span>Familias</span><span class="dot">✦</span><span>Comunidad</span>
+    <span class="dot">✦</span><span>Movimiento</span><span class="dot">✦</span><span>Disfrute</span><span class="dot">✦</span><span>Hábitos saludables</span><span class="dot">✦</span><span>Familias</span><span class="dot">✦</span><span>Comunidad</span>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<section class="wrap reveal" id="festival">
+  <span class="band magenta">¿Qué es el Festival?</span>
+  <div class="lead">
+    <p>El <strong>Festival Patagónico de Gimnasia</strong> es un encuentro de nivel escuela organizado por el <strong>Club CIF</strong>, que reúne a gimnastas, clubes, escuelas y familias de la región.</p>
+    <p>La segunda edición se realizará el <strong>17 de octubre de 2026 en el Polideportivo Municipal de Cipolletti</strong>.</p>
+    <p>Será una jornada para compartir la gimnasia desde el aprendizaje, el disfrute y el encuentro con otras instituciones.</p>
+  </div>
+</section>
+
+<!-- DE QUÉ SE TRATA -->
+<section class="wrap reveal">
+  <span class="band yellow">¿De qué se trata?</span>
+  <div class="lead">
+    <p>Durante la jornada, gimnastas de distintas edades y niveles participarán en circuitos pensados para mostrar lo que vienen trabajando y compartir la experiencia con otros clubes y escuelas.</p>
+    <p>Además de las actividades gimnásticas, habrá música, shows, juegos y diferentes propuestas para que las familias puedan acompañar y disfrutar del festival.</p>
+    <p>No se trata de una competencia: buscamos generar un espacio para encontrarnos alrededor de la gimnasia.</p>
+  </div>
+</section>
+
+<!-- MODALIDAD -->
+<section class="wrap reveal">
+  <span class="band yellow">¿Cómo será la modalidad?</span>
+  <div class="split">
+    <div class="lead">
+      <p>Se prepararán <strong>circuitos gimnásticos, shows y entretenimientos</strong> en bloques, divididos por edades y niveles. Cada Club, Escuela o institución participante inscribirá sus niños/as, y no solo demostrarán sus destrezas sino que disfrutarán de shows en vivo y activaciones educativas.</p>
+      <p>Todo el tiempo, el espacio contará con <strong>cámaras que transmitirán los circuitos en pantalla</strong>, tal como en la edición anterior, con interacciones con el público.</p>
+      <p>Habrá una <strong>rotación constante de público</strong>, ya que los niños/as que realizan los circuitos son diferentes, y también quienes realizan los shows.</p>
+    </div>
+    <div class="art-box a">
+      <div class="emoji">🤸‍♀️</div>
+      <div class="fpg-tag">#FPG</div>
+    </div>
+  </div>
+</section>
+
+<!-- LO IMPORTANTE -->
+<section class="wrap reveal">
+  <span class="kicker pink">Lo importante:</span>
+  <div class="lead">
+    <p>Este festival involucra el <strong>movimiento</strong> en general, pensándolo desde el <strong>disfrute</strong>, el <strong>bienestar</strong> y la promoción de <strong>hábitos saludables</strong> en todas las edades, pero sobre todo involucra a las familias en su totalidad.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-sec reveal">
+  <div class="wrap">
+    <span class="band coral">Lo que dejó la primera edición</span>
+    <div class="stats">
+      <div class="stat"><div class="num">350</div><div class="lab">gimnastas</div></div>
+      <div class="stat"><div class="num">7</div><div class="lab">clubes y escuelas participantes</div></div>
+      <div class="stat"><div class="num">750</div><div class="lab">espectadores presenciales</div></div>
+      <div class="stat"><div class="num">+1.000</div><div class="lab">personas durante la jornada</div></div>
+      <div class="stat"><div class="num">1.500</div><div class="lab">visualizaciones de la transmisión en vivo</div></div>
+      <div class="stat"><div class="num">2025</div><div class="lab">reunió clubes, escuelas y familias de toda la región</div></div>
+    </div>
+    <div class="lead" style="margin-top:30px">
+      <p>En 2025, la primera edición reunió a clubes, escuelas y familias de distintos puntos de la región. La transmisión también permitió que el festival fuera seguido desde otras localidades del país.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES PUEDEN PARTICIPAR -->
+<section class="wrap reveal">
+  <span class="kicker coral">¿Quiénes pueden participar?</span>
+  <div class="lead">
+    <p>Clubes privados, escuelas municipales e instituciones de gimnasia de toda la región.</p>
+    <p>La propuesta está destinada a gimnastas de diferentes edades y niveles de formación escolar.</p>
+    <p>El público también es amplio: familias, docentes, entrenadores, referentes deportivos y personas vinculadas con la actividad física y el deporte.</p>
+  </div>
+</section>
+
+<!-- DÓNDE APARECE TU MARCA -->
+<section class="visibility reveal" id="visibilidad">
+  <div class="wrap">
+    <h2 class="vis-head">¿Dónde aparece<br>tu marca?</h2>
+    <div class="cards3">
+      <div class="vcard">
+        <div class="badge">1</div>
+        <h3>Antes del evento<br>(difusión)</h3>
+        <ul>
+          <li>Inclusión en flyers y piezas digitales.</li>
+          <li>Presencia en materiales enviados a clubes e instituciones.</li>
+          <li>Publicaciones y menciones en las redes sociales del Club CIF.</li>
+          <li>Presencia en la página oficial del festival.</li>
+          <li>Inclusión en piezas de prensa y comunicación previa.</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="badge">2</div>
+        <h3>Durante el evento<br>(visibilidad)</h3>
+        <ul>
+          <li>Marquesinas perimetrales y señalética interna.</li>
+          <li>Pantalla LED con logo o spot publicitario.</li>
+          <li>Menciones del animador.</li>
+          <li>Mención especial en la premiación.</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="badge">3</div>
+        <h3>Después del evento<br>(impacto)</h3>
+        <ul>
+          <li>Presencia en el video resumen del festival.</li>
+          <li>Inclusión en publicaciones posteriores.</li>
+          <li>Participación en el reporte final de resultados.</li>
+          <li>Entrega de métricas de convocatoria, transmisión y alcance.</li>
+          <li>Agradecimiento institucional a las marcas que hicieron posible la edición.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APORTE POR MARCA -->
+<section class="aporte reveal" id="sumate">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div>
+        <span class="kicker" style="color:#fff">Aporte por marca</span>
+        <p class="lead" style="color:rgba(255,255,255,.95)">Para que este festival pueda realizarse con la calidad que buscamos, necesitamos <strong>el acompañamiento de marcas que compartan nuestra visión</strong>.</p>
+      </div>
+      <div class="art-box" style="background:radial-gradient(circle at 60% 30%,#4a3560,#141020)">
+        <div class="emoji">🎈</div>
+      </div>
+    </div>
+    <div class="price-hero" style="margin-top:56px">
+      <h2>Aporte sugerido por marca</h2>
+      <div class="price-pill">$800.000</div>
+    </div>
+  </div>
+</section>
+
+<!-- OPCIONES DE PAGO -->
+<section class="payopts reveal">
+  <div class="wrap">
+    <h2>Opciones de pago flexibles:</h2>
+    <ul class="paylist">
+      <li><strong>2 cuotas</strong> de $400.000</li>
+      <li><strong>Pago único</strong> con descuento: $700.000</li>
+      <li><strong>Opción A:</strong> Agosto + Septiembre (cada una antes del 15)</li>
+      <li><strong>Opción B:</strong> Septiembre + primeros días de octubre</li>
+      <li><strong>Opción C:</strong> Canje por valor equivalente. Consultar en cada caso.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CON ESTE APORTE -->
+<section class="closing reveal">
+  <div class="wrap">
+    <div class="star">⭐</div>
+    <div class="cbox">
+      <h2>Con este aporte</h2>
+      <p>La marca accede a visibilidad <strong>antes, durante y después</strong> del evento, y se suma activamente a una propuesta que impulsa el deporte, la infancia y lo comunitario.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZA -->
+<section class="organiza reveal">
+  <div class="wrap">
+    <div class="cif">
+      <div>
+        <h3>Invita y organiza el Club CIF.</h3>
+        <p>Promotores del crecimiento en movimiento</p>
+      </div>
+      <div class="seal">CIF</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Sumá tu marca al festival</h2>
+    <p>Escribinos para recibir la propuesta completa y elegir la opción de aporte que mejor se adapte a tu marca.</p>
+    <a class="cta-btn" href="mailto:info@clubcif.com?subject=Quiero%20ser%20marca%20del%202do%20Festival%20Patag%C3%B3nico%20de%20Gimnasia">Contactar al Club CIF</a>
+    <div class="stripe"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 · 2do Festival Patagónico de Gimnasia · Organiza Club CIF · Cipolletti, Patagonia Argentina
+</footer>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
 </html>
