@@ -188,6 +188,43 @@
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 
+  /* ============ ESPACIOS RESERVADOS PARA IMÁGENES ============ */
+  .image-placeholder{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:260px;overflow:hidden;
+    color:var(--blue-deep);
+    background:
+      linear-gradient(135deg,rgba(91,188,203,.18),rgba(255,255,255,.72)),
+      repeating-linear-gradient(135deg,transparent 0 18px,rgba(91,188,203,.08) 18px 36px);
+    border:5px solid var(--teal);border-radius:26px;
+    box-shadow:7px 9px 0 rgba(31,111,191,.32);
+  }
+  .image-placeholder::before,
+  .image-placeholder::after{
+    content:"";position:absolute;background:rgba(91,188,203,.7);
+    width:140%;height:3px;left:-20%;top:50%;pointer-events:none;
+  }
+  .image-placeholder::before{transform:rotate(28deg)}
+  .image-placeholder::after{transform:rotate(-28deg)}
+  .image-placeholder .image-label{
+    position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;
+    max-width:80%;padding:12px 20px;text-align:center;
+    font-family:var(--head);font-weight:700;font-size:16px;
+    background:rgba(255,255,255,.92);border:3px solid var(--teal);border-radius:16px;
+  }
+  .image-placeholder .image-label::before{content:"▧";font-size:28px;line-height:1}
+  .image-placeholder .image-label small{font-weight:600;font-size:12px;letter-spacing:.5px;text-transform:uppercase;opacity:.78}
+  .hero-image-slot{grid-column:1/-1;min-height:360px;aspect-ratio:16/6;margin-top:12px}
+  .section-image-slot{min-height:340px;aspect-ratio:4/3}
+  .wide-image-slot{min-height:320px;aspect-ratio:16/7;margin-top:34px}
+
+  .gallery-grid{
+    display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:repeat(2,220px);
+    gap:22px;margin-top:34px;
+  }
+  .gallery-grid .image-placeholder{min-height:0;border-radius:22px}
+  .gallery-grid .image-placeholder:first-child{grid-row:1/3}
+
   /* Blob decorativo */
   .blob{
     aspect-ratio:1;border:5px solid var(--ink);
@@ -254,7 +291,7 @@
   /* Opciones de pago */
   .pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px}
   .pay{
-    background:#fff;border:4px solid var(--ink);border-radius:20px;padding:22px 20px;
+    background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:22px 20px;
     box-shadow:5px 6px 0 var(--ink);font-size:16px;
   }
   .pay .k{font-family:var(--head);font-weight:700;font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
@@ -308,6 +345,9 @@
 
   @media(max-width:860px){
     .hero-grid,.two{grid-template-columns:1fr}
+    .hero-image-slot{grid-column:auto;min-height:300px;aspect-ratio:4/3}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,210px)}
+    .gallery-grid .image-placeholder:first-child{grid-row:1/3}
     .hero-photo{max-width:400px;margin:10px auto 0}
     .stats{grid-template-columns:1fr 1fr}
     .cards3{grid-template-columns:1fr;gap:52px}
@@ -317,6 +357,9 @@
   }
   @media(max-width:480px){
     .stats{grid-template-columns:1fr}
+    .image-placeholder,.section-image-slot,.wide-image-slot{min-height:240px;aspect-ratio:auto}
+    .gallery-grid{grid-template-columns:1fr;grid-template-rows:none}
+    .gallery-grid .image-placeholder,.gallery-grid .image-placeholder:first-child{grid-row:auto;min-height:220px}
     .topbar .btn{padding:9px 15px;font-size:13px}
   }
 </style>
@@ -355,6 +398,9 @@
           <a class="btn big yellow" href="#sumate">Sumar mi marca</a>
         </div>
       </div>
+      <div class="image-placeholder hero-image-slot" role="img" aria-label="Espacio reservado para una imagen principal del festival">
+        <div class="image-label">Imagen principal del festival<small>Hero · formato panorámico</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -369,17 +415,22 @@
 
 <!-- QUÉ ES -->
 <section class="csec teal" id="festival">
-  <div class="wrap two reveal">
-    <div>
-      <span class="eyebrow">El festival</span>
-      <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Qué es<br>el FPG?</h2>
-    </div>
-    <div class="panel">
-      <div class="prose">
-        <p>El <strong>Festival Patagónico de Gimnasia</strong> es un encuentro de nivel escuela organizado por el <strong>Club CIF</strong>, que reúne a gimnastas, clubes, escuelas y familias de la región.</p>
-        <p>La segunda edición se realizará el <span class="hl">17 de octubre de 2026</span> en el <strong>Polideportivo Municipal de Cipolletti</strong>.</p>
-        <p>Una jornada para compartir la gimnasia desde el aprendizaje, el disfrute y el encuentro con otras instituciones.</p>
+  <div class="wrap reveal">
+    <div class="two">
+      <div>
+        <span class="eyebrow">El festival</span>
+        <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Qué es<br>el FPG?</h2>
       </div>
+      <div class="panel">
+        <div class="prose">
+          <p>El <strong>Festival Patagónico de Gimnasia</strong> es un encuentro de nivel escuela organizado por el <strong>Club CIF</strong>, que reúne a gimnastas, clubes, escuelas y familias de la región.</p>
+          <p>La segunda edición se realizará el <span class="hl">17 de octubre de 2026</span> en el <strong>Polideportivo Municipal de Cipolletti</strong>.</p>
+          <p>Una jornada para compartir la gimnasia desde el aprendizaje, el disfrute y el encuentro con otras instituciones.</p>
+        </div>
+      </div>
+    </div>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para una imagen que explique qué es el festival">
+      <div class="image-label">El festival en acción<small>Imagen contextual · formato panorámico</small></div>
     </div>
   </div>
 </section>
@@ -409,6 +460,22 @@
   </div>
 </section>
 
+<!-- GALERÍA -->
+<section class="csec blue" id="galeria">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="background:var(--yellow);color:var(--ink)">Momentos del festival</span>
+    <h2 class="title">Galería</h2>
+    <p class="prose" style="margin-top:18px;opacity:.92">Un espacio para mostrar la energía, las personas y los momentos que hacen del festival una experiencia compartida.</p>
+    <div class="gallery-grid">
+      <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen destacada de la galería"><div class="image-label">Foto destacada<small>Vertical</small></div></div>
+      <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen de la galería"><div class="image-label">Foto 02<small>Horizontal</small></div></div>
+      <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen de la galería"><div class="image-label">Foto 03<small>Horizontal</small></div></div>
+      <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen de la galería"><div class="image-label">Foto 04<small>Horizontal</small></div></div>
+      <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen de la galería"><div class="image-label">Foto 05<small>Horizontal</small></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- LO IMPORTANTE -->
 <section class="csec pink">
   <div class="wrap reveal" style="text-align:center">
@@ -417,6 +484,9 @@
     <p class="prose" style="margin:0 auto;text-align:center;font-size:20px">
       Este festival involucra el <span class="hl">movimiento</span>, pensado desde el <span class="hl t">disfrute</span>, el <strong>bienestar</strong> y la promoción de <span class="hl">hábitos saludables</span> en todas las edades — pero sobre todo, involucra a <strong>las familias en su totalidad</strong>. 🌈
     </p>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para una imagen de movimiento desde el disfrute">
+      <div class="image-label">Movimiento desde el disfrute<small>Imagen emocional · formato panorámico</small></div>
+    </div>
   </div>
 </section>
 
@@ -436,6 +506,9 @@
       <div class="stat"><div class="num" data-count="2025">0</div><div class="lab">la región reunida por primera vez</div></div>
     </div>
     <p class="prose" style="margin-top:28px;font-size:17px">En 2025, la primera edición reunió a clubes, escuelas y familias de distintos puntos de la región. La transmisión permitió seguir el festival desde otras localidades del país. 📡</p>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para una imagen de la primera edición">
+      <div class="image-label">Lo que dejó la 1ª edición<small>Foto de cierre o vista general · formato panorámico</small></div>
+    </div>
   </div>
 </section>
 
@@ -457,6 +530,9 @@
         </div>
       </div>
     </div>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para una imagen de clubes, gimnastas y familias participantes">
+      <div class="image-label">Clubes, gimnastas y familias<small>Imagen comunitaria · formato panorámico</small></div>
+    </div>
   </div>
 </section>
 
@@ -467,6 +543,9 @@
   <div class="wrap reveal" style="text-align:center">
     <span class="eyebrow">Para las marcas</span>
     <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Dónde aparece<br>tu marca?</h2>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para ejemplos de presencia de marcas durante el festival">
+      <div class="image-label">Presencia de marcas en el festival<small>Cartelería, pantalla LED y espacios del evento</small></div>
+    </div>
     <div class="cards3" style="text-align:left">
       <div class="vcard">
         <div class="badge">1</div>
@@ -570,6 +649,9 @@
         <p>Promotores del crecimiento en movimiento</p>
       </div>
       <div class="seal">CIF</div>
+    </div>
+    <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para una imagen institucional del Club CIF">
+      <div class="image-label">Club CIF<small>Equipo organizador o imagen institucional</small></div>
     </div>
   </div>
 </section>

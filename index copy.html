@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2do Festival Patagónico de Gimnasia</title>
+<meta name="description" content="2do Festival Patagónico de Gimnasia · 17 de octubre de 2026 · Polideportivo Municipal de Cipolletti. Un festival de gimnasia para toda la familia. Organiza el Club CIF.">
+
+<!-- Thunderhouse Pro (tipografía del logo) -->
+<link rel="stylesheet" href="https://use.typekit.net/tpd2kso.css">
+<!-- Tipografías lúdicas de apoyo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --teal:#5bbccb;
+    --blue:#3f7fd1;
+    --blue-deep:#1f6fbf;
+    --magenta:#c93591;
+    --pink:#e79ad6;
+    --pink-soft:#f0b9e4;
+    --yellow:#f4d155;
+    --coral:#e0564a;
+    --green:#2f6b46;
+    --ink:#1a1420;
+    --paper:#fffdf7;
+
+    --display:'thunderhouse-pro','Fredoka',sans-serif; /* SOLO títulos grandes */
+    --head:'Fredoka',system-ui,sans-serif;             /* subtítulos / UI redondeada */
+    --body:'Nunito',system-ui,-apple-system,sans-serif;/* texto */
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  strong{font-weight:800}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+  section{position:relative}
+
+  /* Display font helper — SOLO títulos grandes */
+  .tf{font-family:var(--display);font-weight:400;letter-spacing:.5px;line-height:.92;text-transform:uppercase}
+
+  /* ============ CONFETTI DE FONDO ============ */
+  .confetti{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .confetti i{
+    position:absolute;top:-40px;font-size:26px;opacity:.85;
+    animation:fall linear infinite;
+    will-change:transform;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg)}
+    100%{transform:translateY(110vh) rotate(540deg)}
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 22px;
+    background:rgba(255,253,247,.82);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:3px solid var(--ink);
+  }
+  .topbar .brand{font-family:var(--head);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+  .topbar .brand .n{
+    background:var(--magenta);color:#fff;border-radius:9px;padding:2px 9px;
+    transform:rotate(-4deg);display:inline-block;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--head);font-weight:600;font-size:15px;text-decoration:none;
+    color:#fff;background:var(--magenta);
+    padding:11px 22px;border-radius:999px;
+    border:3px solid var(--ink);
+    box-shadow:3px 4px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--ink)}
+  .btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.yellow{background:var(--yellow);color:var(--ink)}
+  .btn.coral{background:var(--coral)}
+  .btn.teal{background:var(--teal);color:var(--ink)}
+  .btn.big{font-size:19px;padding:16px 34px}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(231,154,214,.5), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(91,188,203,.5), transparent 40%),
+      radial-gradient(circle at 70% 85%, rgba(244,209,85,.45), transparent 45%),
+      var(--paper);
+    padding:40px 0 90px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+  .hero-logo{position:relative}
+  .hero-logo img{max-width:560px;width:100%;margin:0 auto;filter:drop-shadow(6px 8px 0 rgba(26,20,32,.12));animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  .hero-date{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--head);font-weight:600;font-size:17px;
+    background:#fff;border:3px solid var(--ink);border-radius:999px;
+    padding:8px 18px;box-shadow:3px 4px 0 var(--ink);
+    transform:rotate(-2deg);margin-bottom:18px;
+  }
+  .hero-date b{color:var(--magenta)}
+  .hero-copy h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 26px}
+  .tag{
+    font-family:var(--head);font-weight:500;font-size:15px;
+    background:#fff;border:3px solid var(--ink);border-radius:14px;
+    padding:9px 15px;box-shadow:2px 3px 0 var(--ink);
+  }
+  .tag:nth-child(1){transform:rotate(-2deg);background:var(--teal)}
+  .tag:nth-child(2){transform:rotate(1.5deg);background:var(--pink-soft)}
+  .tag:nth-child(3){transform:rotate(-1deg);background:var(--yellow)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+
+  .hero-photo{
+    position:relative;border:5px solid var(--ink);border-radius:28px;overflow:hidden;
+    aspect-ratio:5/6;
+    background:linear-gradient(150deg,#241a33,#4a2148 55%,#7a2a5e);
+    box-shadow:8px 10px 0 var(--ink);
+    transform:rotate(2deg);
+  }
+  .hero-photo .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff}
+  .hero-photo .play .em{font-size:clamp(52px,9vw,90px);animation:tumble 4s ease-in-out infinite}
+  @keyframes tumble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .hero-photo .play span{font-family:var(--head);font-weight:600;font-size:15px;opacity:.85;letter-spacing:.5px}
+  .sticker{
+    position:absolute;font-family:var(--head);font-weight:700;
+    background:var(--yellow);color:var(--ink);border:3px solid var(--ink);
+    border-radius:14px;padding:8px 14px;box-shadow:2px 3px 0 var(--ink);
+    z-index:3;font-size:15px;
+  }
+  .sticker.a{top:-16px;right:22px;background:var(--coral);color:#fff;transform:rotate(8deg)}
+  .sticker.b{bottom:26px;left:-18px;background:var(--teal);transform:rotate(-7deg)}
+
+  /* ============ MARQUEE ============ */
+  .marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+  .mtrack{display:flex;gap:34px;white-space:nowrap;animation:scroll 26s linear infinite;font-family:var(--display);font-size:30px;text-transform:uppercase;letter-spacing:1px}
+  .mtrack .d{color:var(--yellow)}
+  .mtrack .d2{color:var(--pink)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ SECCIONES DE COLOR ============ */
+  .csec{padding:84px 0;position:relative}
+  .csec.teal{background:var(--teal)}
+  .csec.pink{background:var(--pink-soft)}
+  .csec.blue{background:var(--blue);color:#fff}
+  .csec.yellow{background:var(--yellow)}
+  .csec.coral{background:var(--coral);color:#fff}
+  .csec.paper{background:var(--paper)}
+
+  .eyebrow{
+    display:inline-block;font-family:var(--head);font-weight:700;font-size:15px;
+    text-transform:uppercase;letter-spacing:1.5px;
+    background:var(--ink);color:#fff;padding:6px 16px;border-radius:999px;
+    margin-bottom:18px;transform:rotate(-1.5deg);
+  }
+  .title{font-family:var(--display);font-size:clamp(38px,7vw,86px);line-height:.9;text-transform:uppercase;letter-spacing:.5px}
+  .subtitle{font-family:var(--head);font-weight:700;font-size:clamp(26px,4vw,42px);line-height:1.02}
+
+  .prose{font-size:clamp(16px,1.5vw,19px);max-width:60ch}
+  .prose p{margin-bottom:16px}
+  .prose p:last-child{margin-bottom:0}
+  .hl{background:var(--yellow);padding:0 6px;border-radius:6px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hl.p{background:var(--pink)}
+  .hl.t{background:var(--teal)}
+
+  /* Panel blanco redondeado (sticker card) */
+  .panel{
+    background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;
+    padding:34px 32px;box-shadow:6px 8px 0 var(--ink);
+  }
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+
+  /* Blob decorativo */
+  .blob{
+    aspect-ratio:1;border:5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:clamp(60px,12vw,120px);
+    box-shadow:8px 10px 0 var(--ink);
+    animation:morph 8s ease-in-out infinite;
+    background:#fff;
+  }
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+    50%{border-radius:58% 42% 38% 62% / 63% 55% 45% 37%}
+  }
+
+  /* ============ STATS ============ */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+  .stat{
+    background:#fff;border:4px solid var(--ink);border-radius:22px;padding:26px 18px;text-align:center;
+    box-shadow:5px 6px 0 var(--ink);transition:transform .15s;
+  }
+  .stat:nth-child(odd){transform:rotate(-1.5deg)}
+  .stat:nth-child(even){transform:rotate(1.5deg)}
+  .stat:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+  .stat .num{font-family:var(--display);font-size:clamp(40px,6vw,60px);line-height:1;color:var(--magenta)}
+  .stat:nth-child(3n+1) .num{color:var(--coral)}
+  .stat:nth-child(3n+2) .num{color:var(--blue)}
+  .stat:nth-child(3n) .num{color:var(--green)}
+  .stat .lab{margin-top:8px;font-family:var(--head);font-weight:600;font-size:14.5px;color:#444}
+
+  /* ============ TIMELINE MARCA ============ */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+  .vcard{
+    background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;
+    padding:30px 24px 26px;position:relative;box-shadow:6px 8px 0 var(--ink);
+    transition:transform .15s;
+  }
+  .vcard:hover{transform:translateY(-8px) rotate(-1deg)}
+  .vcard .badge{
+    position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-6deg);
+    width:60px;height:60px;border-radius:50%;
+    background:var(--pink);color:var(--ink);border:4px solid var(--ink);
+    font-family:var(--display);font-size:34px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:3px 4px 0 var(--ink);
+  }
+  .vcard:nth-child(2) .badge{background:var(--yellow)}
+  .vcard:nth-child(3) .badge{background:var(--teal)}
+  .vcard h3{font-family:var(--head);font-weight:700;text-align:center;font-size:21px;margin:20px 0 16px}
+  .vcard ul{list-style:none;font-size:15px}
+  .vcard li{position:relative;padding-left:26px;margin-bottom:11px}
+  .vcard li::before{content:"✦";position:absolute;left:2px;top:1px;color:var(--magenta);font-size:14px}
+
+  /* ============ PRECIO ============ */
+  .price-wrap{text-align:center}
+  .price-pill{
+    display:inline-block;font-family:var(--display);
+    font-size:clamp(46px,9vw,92px);line-height:1;
+    background:#fff;color:var(--magenta);
+    border:5px solid var(--ink);border-radius:999px;
+    padding:14px 46px;box-shadow:7px 9px 0 var(--ink);
+    transform:rotate(-2deg);margin-top:10px;
+  }
+
+  /* Opciones de pago */
+  .pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px}
+  .pay{
+    background:#fff;border:4px solid var(--ink);border-radius:20px;padding:22px 20px;
+    box-shadow:5px 6px 0 var(--ink);font-size:16px;
+  }
+  .pay .k{font-family:var(--head);font-weight:700;font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .pay .amt{font-family:var(--display);font-size:34px;color:var(--coral);line-height:1;margin:4px 0}
+  .pay.best{background:var(--yellow)}
+  .pay.best .amt{color:var(--magenta)}
+  .pill-mini{font-family:var(--head);font-weight:700;font-size:12px;background:var(--magenta);color:#fff;border-radius:999px;padding:3px 10px;border:2px solid var(--ink)}
+
+  /* ============ CIERRE / CIF ============ */
+  .star-card{position:relative;max-width:640px;margin:0 auto;text-align:center}
+  .star-card .star{
+    width:120px;height:120px;margin:0 auto -38px;position:relative;z-index:3;
+    background:var(--pink);border:4px solid var(--ink);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:62px;
+    box-shadow:4px 5px 0 var(--ink);animation:spin 12s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .cif{
+    background:var(--green);border:4px solid var(--ink);border-radius:22px;color:#fff;
+    max-width:800px;margin:0 auto;padding:34px 40px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    box-shadow:6px 8px 0 var(--ink);
+  }
+  .cif h3{font-family:var(--head);font-weight:700;font-size:clamp(24px,3.4vw,34px)}
+  .cif p{opacity:.9;font-family:var(--head);font-weight:500;margin-top:2px}
+  .cif .seal{
+    flex:0 0 auto;width:92px;height:92px;border-radius:50%;border:5px solid #fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:34px;letter-spacing:2px;
+  }
+
+  /* ============ CTA FINAL ============ */
+  .final{background:var(--ink);color:var(--paper);text-align:center;padding:96px 0 70px}
+  .final .title{color:#fff}
+  .final p{font-family:var(--head);font-weight:500;max-width:46ch;margin:16px auto 30px;font-size:18px;opacity:.9}
+  footer{background:var(--ink);color:#8a7f95;text-align:center;font-size:13px;padding:6px 0 40px;font-family:var(--head)}
+
+  /* Divisores squiggle */
+  .wave{display:block;width:100%;height:40px}
+  .wave path{stroke:var(--ink);stroke-width:4;fill:none}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media(max-width:860px){
+    .hero-grid,.two{grid-template-columns:1fr}
+    .hero-photo{max-width:400px;margin:10px auto 0}
+    .stats{grid-template-columns:1fr 1fr}
+    .cards3{grid-template-columns:1fr;gap:52px}
+    .cif{flex-direction:column;text-align:center}
+    .csec{padding:64px 0}
+    .mtrack{font-size:24px}
+  }
+  @media(max-width:480px){
+    .stats{grid-template-columns:1fr}
+    .topbar .btn{padding:9px 15px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="brand"><span class="n">2do</span> Festival Patagónico de Gimnasia</div>
+  <a class="btn" href="#sumate">✦ Quiero ser marca</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-logo">
+        <img src="src/Logo FPG26Mesa de trabajo 6@2x.png" alt="2do Festival Patagónico de Gimnasia">
+      </div>
+      <div class="hero-copy">
+        <h1 class="sr">2do Festival Patagónico de Gimnasia</h1>
+        <div class="hero-date">📅 <b>17 de octubre de 2026</b></div>
+        <div class="hero-tags">
+          <div class="tag">🤸 Gimnasia para todos/as</div>
+          <div class="tag">👨‍👩‍👧‍👦 Para toda la familia</div>
+          <div class="tag">📍 Cipolletti</div>
+        </div>
+        <p class="prose" style="font-weight:700;font-size:19px;margin-bottom:26px">
+          Un encuentro para <span class="hl">disfrutar la gimnasia</span> desde el juego, el movimiento y el reencuentro. ¡Sin competencia, con muchísima energía!
+        </p>
+        <div class="hero-ctas">
+          <a class="btn big teal" href="#festival">¿De qué se trata? ↓</a>
+          <a class="btn big yellow" href="#sumate">Sumar mi marca</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mtrack">
+    <span>Movimiento</span><span class="d">✦</span><span>Disfrute</span><span class="d2">★</span><span>Familias</span><span class="d">✦</span><span>Hábitos saludables</span><span class="d2">★</span><span>Comunidad</span><span class="d">✦</span>
+    <span>Movimiento</span><span class="d">✦</span><span>Disfrute</span><span class="d2">★</span><span>Familias</span><span class="d">✦</span><span>Hábitos saludables</span><span class="d2">★</span><span>Comunidad</span><span class="d">✦</span>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<section class="csec teal" id="festival">
+  <div class="wrap two reveal">
+    <div>
+      <span class="eyebrow">El festival</span>
+      <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Qué es<br>el FPG?</h2>
+    </div>
+    <div class="panel">
+      <div class="prose">
+        <p>El <strong>Festival Patagónico de Gimnasia</strong> es un encuentro de nivel escuela organizado por el <strong>Club CIF</strong>, que reúne a gimnastas, clubes, escuelas y familias de la región.</p>
+        <p>La segunda edición se realizará el <span class="hl">17 de octubre de 2026</span> en el <strong>Polideportivo Municipal de Cipolletti</strong>.</p>
+        <p>Una jornada para compartir la gimnasia desde el aprendizaje, el disfrute y el encuentro con otras instituciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 Q75,-10 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20"/></svg>
+
+<!-- DE QUÉ SE TRATA -->
+<section class="csec paper">
+  <div class="wrap reveal">
+    <span class="eyebrow">La experiencia</span>
+    <h2 class="subtitle" style="margin-bottom:26px">¿De qué se trata? 🎪</h2>
+    <div class="two" style="align-items:start">
+      <div class="prose">
+        <p>Durante la jornada, gimnastas de distintas edades y niveles participan en <span class="hl t">circuitos</span> pensados para mostrar lo que vienen trabajando y compartir la experiencia con otros clubes y escuelas.</p>
+        <p>Además de las actividades gimnásticas: <strong>música, shows, juegos</strong> y propuestas para que las familias acompañen y disfruten.</p>
+        <p style="font-family:var(--head);font-weight:700;font-size:22px;color:var(--magenta)">No es una competencia: es un espacio para encontrarnos alrededor de la gimnasia. 💜</p>
+      </div>
+      <div class="panel" style="background:var(--yellow)">
+        <h3 style="font-family:var(--head);font-weight:700;font-size:24px;margin-bottom:14px">¿Cómo será la modalidad?</h3>
+        <div class="prose" style="font-size:16px">
+          <p><strong>Circuitos, shows y entretenimientos</strong> en bloques, divididos por edades y niveles. Cada institución inscribe sus niños/as.</p>
+          <p>📺 Cámaras que transmiten los circuitos <strong>en pantalla</strong>, con interacciones con el público.</p>
+          <p>🔄 <strong>Rotación constante</strong> de público, gimnastas y shows durante toda la jornada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LO IMPORTANTE -->
+<section class="csec pink">
+  <div class="wrap reveal" style="text-align:center">
+    <span class="eyebrow">Lo importante</span>
+    <p class="subtitle" style="max-width:20ch;margin:0 auto 8px">Movimiento desde el disfrute</p>
+    <p class="prose" style="margin:0 auto;text-align:center;font-size:20px">
+      Este festival involucra el <span class="hl">movimiento</span>, pensado desde el <span class="hl t">disfrute</span>, el <strong>bienestar</strong> y la promoción de <span class="hl">hábitos saludables</span> en todas las edades — pero sobre todo, involucra a <strong>las familias en su totalidad</strong>. 🌈
+    </p>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 Q75,-10 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20"/></svg>
+
+<!-- STATS -->
+<section class="csec paper">
+  <div class="wrap reveal">
+    <span class="eyebrow">Lo que dejó la 1ª edición</span>
+    <h2 class="subtitle">Los números de 2025 🎉</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="350">0</div><div class="lab">gimnastas</div></div>
+      <div class="stat"><div class="num" data-count="7">0</div><div class="lab">clubes y escuelas participantes</div></div>
+      <div class="stat"><div class="num" data-count="750">0</div><div class="lab">espectadores presenciales</div></div>
+      <div class="stat"><div class="num" data-count="1000" data-prefix="+">0</div><div class="lab">personas durante la jornada</div></div>
+      <div class="stat"><div class="num" data-count="1500">0</div><div class="lab">visualizaciones en vivo</div></div>
+      <div class="stat"><div class="num" data-count="2025">0</div><div class="lab">la región reunida por primera vez</div></div>
+    </div>
+    <p class="prose" style="margin-top:28px;font-size:17px">En 2025, la primera edición reunió a clubes, escuelas y familias de distintos puntos de la región. La transmisión permitió seguir el festival desde otras localidades del país. 📡</p>
+  </div>
+</section>
+
+<!-- QUIÉNES PUEDEN PARTICIPAR -->
+<section class="csec coral">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="background:#fff;color:var(--ink)">Comunidad</span>
+    <h2 class="title" style="margin-bottom:24px">¿Quiénes<br>pueden participar?</h2>
+    <div class="two" style="align-items:start">
+      <div class="panel">
+        <div class="prose" style="font-size:17px">
+          <p>🏟️ <strong>Clubes privados, escuelas municipales</strong> e instituciones de gimnasia de toda la región.</p>
+          <p>🤸 Gimnastas de diferentes edades y niveles de formación escolar.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="prose" style="font-size:17px">
+          <p>👀 El público también es amplio: <strong>familias, docentes, entrenadores, referentes deportivos</strong> y personas vinculadas con la actividad física y el deporte.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 Q75,-10 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20"/></svg>
+
+<!-- DÓNDE APARECE TU MARCA -->
+<section class="csec teal" id="visibilidad">
+  <div class="wrap reveal" style="text-align:center">
+    <span class="eyebrow">Para las marcas</span>
+    <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Dónde aparece<br>tu marca?</h2>
+    <div class="cards3" style="text-align:left">
+      <div class="vcard">
+        <div class="badge">1</div>
+        <h3>Antes del evento<br><small style="font-weight:500;color:#777;font-size:15px">difusión</small></h3>
+        <ul>
+          <li>Inclusión en flyers y piezas digitales.</li>
+          <li>Presencia en materiales enviados a clubes e instituciones.</li>
+          <li>Publicaciones y menciones en las redes del Club CIF.</li>
+          <li>Presencia en la página oficial del festival.</li>
+          <li>Piezas de prensa y comunicación previa.</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="badge">2</div>
+        <h3>Durante el evento<br><small style="font-weight:500;color:#777;font-size:15px">visibilidad</small></h3>
+        <ul>
+          <li>Marquesinas perimetrales y señalética interna.</li>
+          <li>Pantalla LED con logo o spot publicitario.</li>
+          <li>Menciones del animador.</li>
+          <li>Mención especial en la premiación.</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <div class="badge">3</div>
+        <h3>Después del evento<br><small style="font-weight:500;color:#777;font-size:15px">impacto</small></h3>
+        <ul>
+          <li>Presencia en el video resumen del festival.</li>
+          <li>Inclusión en publicaciones posteriores.</li>
+          <li>Participación en el reporte final de resultados.</li>
+          <li>Métricas de convocatoria, transmisión y alcance.</li>
+          <li>Agradecimiento institucional a las marcas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APORTE + PRECIO -->
+<section class="csec blue" id="sumate">
+  <div class="wrap reveal">
+    <div class="two" style="align-items:center">
+      <div>
+        <span class="eyebrow" style="background:var(--yellow);color:var(--ink)">Aporte por marca</span>
+        <h2 class="subtitle" style="color:#fff;margin-bottom:16px">Sumate a una propuesta que mueve a toda la región 🌟</h2>
+        <p class="prose" style="opacity:.95">Para que este festival pueda realizarse con la calidad que buscamos, necesitamos <strong>el acompañamiento de marcas que compartan nuestra visión</strong>.</p>
+      </div>
+      <div class="price-wrap">
+        <p style="font-family:var(--head);font-weight:700;font-size:22px;margin-bottom:2px">Aporte sugerido por marca</p>
+        <div class="price-pill">$800.000</div>
+      </div>
+    </div>
+
+    <div class="pays">
+      <div class="pay best">
+        <div class="k">💛 Pago único <span class="pill-mini">-$100k</span></div>
+        <div class="amt">$700.000</div>
+        <div>Con descuento por pago total.</div>
+      </div>
+      <div class="pay">
+        <div class="k">🗓️ 2 cuotas</div>
+        <div class="amt">$400.000</div>
+        <div>Dos pagos iguales.</div>
+      </div>
+      <div class="pay">
+        <div class="k">🅰️ Opción A</div>
+        <div style="margin-top:6px">Agosto + Septiembre<br><small>(cada una antes del 15)</small></div>
+      </div>
+      <div class="pay">
+        <div class="k">🅱️ Opción B</div>
+        <div style="margin-top:6px">Septiembre + primeros días de octubre.</div>
+      </div>
+      <div class="pay">
+        <div class="k">🔁 Opción C · Canje</div>
+        <div style="margin-top:6px">Canje por valor equivalente. Consultar en cada caso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 Q75,-10 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20"/></svg>
+
+<!-- CON ESTE APORTE -->
+<section class="csec yellow">
+  <div class="wrap reveal">
+    <div class="star-card">
+      <div class="star">⭐</div>
+      <div class="panel" style="padding-top:52px">
+        <h2 class="subtitle" style="margin-bottom:12px">Con este aporte</h2>
+        <p class="prose" style="margin:0 auto;font-size:18px">La marca accede a visibilidad <strong>antes, durante y después</strong> del evento, y se suma activamente a una propuesta que impulsa <span class="hl p">el deporte, la infancia y lo comunitario</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZA CIF -->
+<section class="csec paper">
+  <div class="wrap reveal">
+    <div class="cif">
+      <div>
+        <h3>Invita y organiza el Club CIF.</h3>
+        <p>Promotores del crecimiento en movimiento</p>
+      </div>
+      <div class="seal">CIF</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2 class="title">¿Sumás<br>tu marca?</h2>
+    <p>Escribinos y recibí la propuesta completa para elegir la opción de aporte que mejor se adapte a vos.</p>
+    <a class="btn big yellow" href="mailto:info@clubcif.com?subject=Quiero%20ser%20marca%20del%202do%20Festival%20Patag%C3%B3nico%20de%20Gimnasia">✦ Contactar al Club CIF</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 · 2do Festival Patagónico de Gimnasia · Organiza Club CIF · Cipolletti, Patagonia Argentina
+</footer>
+
+<script>
+  /* Confetti */
+  (function(){
+    const emojis=['✦','★','🤸','🌈','⭐','🎪','💜','🎈','🩷','💙'];
+    const colors=['#5bbccb','#3f7fd1','#c93591','#f4d155','#e0564a','#e79ad6'];
+    const box=document.getElementById('confetti');
+    const N=window.innerWidth<600?14:26;
+    for(let i=0;i<N;i++){
+      const s=document.createElement('i');
+      const useEmoji=Math.random()>.45;
+      s.textContent=emojis[i%emojis.length];
+      s.style.left=(Math.random()*100)+'%';
+      s.style.animationDuration=(7+Math.random()*10)+'s';
+      s.style.animationDelay=(-Math.random()*12)+'s';
+      s.style.fontSize=(16+Math.random()*22)+'px';
+      if(!useEmoji){s.textContent='●';s.style.color=colors[i%colors.length];}
+      s.style.opacity=(.5+Math.random()*.4).toFixed(2);
+      box.appendChild(s);
+    }
+  })();
+
+  /* Reveal on scroll */
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* Contadores animados */
+  const fmt=n=>n.toLocaleString('es-AR');
+  const countIO=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target, end=+el.dataset.count, pre=el.dataset.prefix||'';
+      const dur=1200, t0=performance.now();
+      const raw=el.dataset.count;
+      const isYear=raw==='2025';
+      function step(t){
+        const p=Math.min((t-t0)/dur,1);
+        const eased=1-Math.pow(1-p,3);
+        const val=Math.round(end*eased);
+        el.textContent=pre+(isYear?val:fmt(val));
+        if(p<1)requestAnimationFrame(step);
+        else el.textContent=pre+(isYear?end:fmt(end));
+      }
+      requestAnimationFrame(step);
+      countIO.unobserve(el);
+    })
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>countIO.observe(el));
+</script>
+</body>
+</html>
