@@ -172,6 +172,23 @@
   }
   .title{font-family:var(--display);font-size:clamp(38px,7vw,86px);line-height:.9;text-transform:uppercase;letter-spacing:.5px}
   .subtitle{font-family:var(--head);font-weight:700;font-size:clamp(26px,4vw,42px);line-height:1.02}
+  .shape-title{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .shape-title.center{align-items:center}
+  .shape-title .shape-line{
+    display:inline-block;color:#fff;padding:.1em .2em .13em;
+    -webkit-text-stroke:0;
+    filter:drop-shadow(4px 5px 0 rgba(26,20,32,.22));
+    clip-path:polygon(1% 8%,98% 1%,96% 93%,3% 100%);
+  }
+  .shape-title .shape-line:nth-child(even){
+    clip-path:polygon(0 2%,100% 8%,97% 100%,2% 94%);
+    transform:rotate(-1deg);
+  }
+  .shape-title .shape-line.blue-shape{background:var(--blue-deep)}
+  .shape-title .shape-line.pink-shape{background:var(--magenta)}
+  .shape-title .shape-line.light-pink-shape{background:#df82bd}
+  .shape-title .shape-line.yellow-shape{background:var(--yellow);color:var(--ink)}
+  .shape-title .shape-line.teal-shape{background:var(--teal);color:var(--ink)}
 
   .prose{font-size:clamp(16px,1.5vw,19px);max-width:60ch}
   .prose p{margin-bottom:16px}
@@ -357,6 +374,7 @@
   }
   @media(max-width:480px){
     .stats{grid-template-columns:1fr}
+    .shape-title .shape-line{font-size:.82em;max-width:100%}
     .image-placeholder,.section-image-slot,.wide-image-slot{min-height:240px;aspect-ratio:auto}
     .gallery-grid{grid-template-columns:1fr;grid-template-rows:none}
     .gallery-grid .image-placeholder,.gallery-grid .image-placeholder:first-child{grid-row:auto;min-height:220px}
@@ -419,7 +437,10 @@
     <div class="two">
       <div>
         <span class="eyebrow">El festival</span>
-        <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Qué es<br>el FPG?</h2>
+        <h2 class="title shape-title">
+          <span class="shape-line blue-shape">¿Qué es</span>
+          <span class="shape-line pink-shape">el FPG?</span>
+        </h2>
       </div>
       <div class="panel">
         <div class="prose">
@@ -464,7 +485,9 @@
 <section class="csec blue" id="galeria">
   <div class="wrap reveal">
     <span class="eyebrow" style="background:var(--yellow);color:var(--ink)">Momentos del festival</span>
-    <h2 class="title">Galería</h2>
+    <h2 class="title shape-title">
+      <span class="shape-line light-pink-shape">Galería</span>
+    </h2>
     <p class="prose" style="margin-top:18px;opacity:.92">Un espacio para mostrar la energía, las personas y los momentos que hacen del festival una experiencia compartida.</p>
     <div class="gallery-grid">
       <div class="image-placeholder" role="img" aria-label="Espacio reservado para imagen destacada de la galería"><div class="image-label">Foto destacada<small>Vertical</small></div></div>
@@ -516,7 +539,10 @@
 <section class="csec coral">
   <div class="wrap reveal">
     <span class="eyebrow" style="background:#fff;color:var(--ink)">Comunidad</span>
-    <h2 class="title" style="margin-bottom:24px">¿Quiénes<br>pueden participar?</h2>
+    <h2 class="title shape-title" style="margin-bottom:24px">
+      <span class="shape-line yellow-shape">¿Quiénes</span>
+      <span class="shape-line blue-shape">pueden participar?</span>
+    </h2>
     <div class="two" style="align-items:start">
       <div class="panel">
         <div class="prose" style="font-size:17px">
@@ -542,7 +568,10 @@
 <section class="csec teal" id="visibilidad">
   <div class="wrap reveal" style="text-align:center">
     <span class="eyebrow">Para las marcas</span>
-    <h2 class="title" style="color:#fff;-webkit-text-stroke:2px var(--ink)">¿Dónde aparece<br>tu marca?</h2>
+    <h2 class="title shape-title center">
+      <span class="shape-line blue-shape">¿Dónde aparece</span>
+      <span class="shape-line pink-shape">tu marca?</span>
+    </h2>
     <div class="image-placeholder wide-image-slot" role="img" aria-label="Espacio reservado para ejemplos de presencia de marcas durante el festival">
       <div class="image-label">Presencia de marcas en el festival<small>Cartelería, pantalla LED y espacios del evento</small></div>
     </div>
@@ -659,7 +688,10 @@
 <!-- CTA FINAL -->
 <section class="final">
   <div class="wrap reveal">
-    <h2 class="title">¿Sumás<br>tu marca?</h2>
+    <h2 class="title shape-title center">
+      <span class="shape-line teal-shape">¿Sumás</span>
+      <span class="shape-line pink-shape">tu marca?</span>
+    </h2>
     <p>Escribinos y recibí la propuesta completa para elegir la opción de aporte que mejor se adapte a vos.</p>
     <a class="btn big yellow" href="mailto:info@clubcif.com?subject=Quiero%20ser%20marca%20del%202do%20Festival%20Patag%C3%B3nico%20de%20Gimnasia">✦ Contactar al Club CIF</a>
   </div>
